@@ -20,7 +20,7 @@ Extract the 11-character video ID; ignore extra query params (`t=`, `list=`, `si
 
 ## 2. Check for an existing clipping first
 
-Before fetching, grep the vault for the **video ID** (not the full URL — the same video appears as both `youtu.be/ID` and `watch?v=ID`). If a note's `source:` frontmatter already carries that ID, **do not re-clip**: leave the bookmark untouched and report the duplicate.
+Before fetching, grep the vault for the **video ID** (not the full URL — the same video appears as both `youtu.be/ID` and `watch?v=ID`). If a note's `source:` frontmatter already carries that ID, **do not re-clip**: leave the bookmark untouched and report the duplicate. As in [clip-link](../clip-link/SKILL.md) §2, search for one ID at a time with `grep -rlF --include='*.md' --exclude-dir=Private -- "$ID" .`, and treat an error (exit 2) as unknown, not as "no duplicate".
 
 ## 3. Fetch metadata and captions
 
