@@ -22,6 +22,15 @@ If the URL is a YouTube video, hand off to [clip-youtube](../clip-youtube/SKILL.
 
 Before fetching, grep the vault's frontmatter for a `source:` matching the URL (ignore a trailing-slash difference). If a clipping already exists, **do not re-clip**: leave the bookmark note untouched and report the duplicate so the user can decide whether to delete the redundant bookmark.
 
+Run the check once per URL as a fixed-string search, from the vault root. Never batch several URLs into one multi-pattern `grep`: a combined form once returned no matches for four URLs that were present, and four bookmarks were overwritten with duplicate clippings.
+
+```sh
+u="${URL%/}"   # drop a trailing slash so both forms match
+grep -rlF --include='*.md' --exclude-dir=Private -- "$u" .
+```
+
+The bookmark note itself will match, so ignore it. Any other hit whose frontmatter `source:` or `url:` is this URL counts as an existing clipping. Trust an empty result only when `grep` exited 1 (no match). An exit status of 2 is an error, so treat it as unknown and skip the note this run.
+
 ## 3. Fetch and convert
 
 Fetch the raw HTML (a web-fetch tool is fine for reading, but pull the real HTML for a faithful conversion):
